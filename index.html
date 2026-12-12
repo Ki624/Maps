@@ -1,87 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="no">
 <head>
-    <meta charset="UTF-8" />
-    <title>Kart for ulike måneder</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        h1, h2 {
-            text-align: center;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-        li {
-            margin: 5px;
-        }
-        a {
-            display: block;
-            padding: 10px 15px;
-            background-color: #479ed5;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        a:hover {
-            background-color: #3572a5;
-        }
-        iframe {
-            display: block; 
-            width: 100%;
-            height: 600px; 
-            border: 1px solid #ccc;
-            margin-top: 20px;
-        }
-    
-        #stat {
-            height: 420px;
-            margin-top: 30px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kart for ulike måneder</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h1, h2 { text-align: center; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap;
+       justify-content: center; gap: 10px; }
+  li { margin: 5px; }
+  a { display: block; padding: 10px 15px; background: #479ed5; color: white;
+      text-decoration: none; border-radius: 5px; font-weight: bold;
+      transition: background-color 0.3s; }
+  a:hover { background: #3572a5; }
+  #years a { background: #495d6b; }
+  #years a.active { background: #1769aa; }
+  iframe { display: block; width: 100%; height: 600px; border: 1px solid #ccc;
+           margin-top: 20px; }
+</style>
 </head>
-
 <body>
-
 <h1>Kart for ulike måneder</h1>
+<ul id="years"></ul>
+<ul id="months"></ul>
+<iframe name="kart_frame"></iframe>
 
-<ul>
-    <li><a href="januar.html" target="kart_frame">Januar</a></li>
-    <li><a href="februar.html" target="kart_frame">Februar</a></li>
-    <li><a href="mars.html" target="kart_frame">Mars</a></li>
-    <li><a href="april.html" target="kart_frame">April</a></li>
-    <li><a href="mai.html" target="kart_frame">Mai</a></li>
-    <li><a href="juni.html" target="kart_frame">Juni</a></li>
-    <li><a href="juli.html" target="kart_frame">Juli</a></li>
-    <li><a href="august.html" target="kart_frame">August</a></li>
-    <li><a href="september.html" target="kart_frame">September</a></li>
-    <li><a href="oktober.html" target="kart_frame">Oktober</a></li>
-    <li><a href="november.html" target="kart_frame">November</a></li>
-    <li><a href="desember.html" target="kart_frame">Desember</a></li>
-    <li><a href="august2.html" target="kart_frame">August (2)</a></li>
-    <li><a href="september2.html" target="kart_frame">September (2)</a></li>
-</ul>
+<script>
+  const entries = [
+    {"label":"August","file":"august.html","year":"Andre"},
+    {"label":"September","file":"september.html","year":"Andre"},
+    {"label":"Oktober","file":"oktober.html","year":"Andre"},
+    {"label":"November","file":"november.html","year":"Andre"},
+    {"label":"Desember","file":"desember.html","year":"Andre"},
+    {"label":"Januar","file":"januar.html","year":"Andre"},
+    {"label":"Februar","file":"februar.html","year":"Andre"},
+    {"label":"Mars","file":"mars.html","year":"Andre"},
+    {"label":"April","file":"april.html","year":"Andre"},
+    {"label":"Mai","file":"mai.html","year":"Andre"},
+    {"label":"Juni","file":"juni.html","year":"Andre"},
+    {"label":"Juli","file":"juli.html","year":"Andre"},
+    {"label":"August (2)","file":"august_2.html","year":"Andre"},
+    {"label":"September (2)","file":"september_2.html","year":"Andre"}
+  ];
+  const years = [...new Set(entries.map(e => e.year))];
+  const yearList = document.getElementById("years");
+  const monthList = document.getElementById("months");
+  const frame = document.getElementsByName("kart_frame")[0];
 
-</ul>
+  function showYear(year) {
+    monthList.innerHTML = "";
+    const items = entries.filter(e => e.year === year);
+    items.forEach(e => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = e.file;
+      a.target = "kart_frame";
+      a.textContent = e.label.replace(year, "").replace(/\s+/g, " ").trim() || e.label;
+      li.appendChild(a);
+      monthList.appendChild(li);
+    });
+    document.querySelectorAll("#years a").forEach(a => {
+      a.classList.toggle("active", a.textContent === year);
+    });
+    frame.src = items[0].file;
+  }
 
-<iframe name="kart_frame" src="januar.html"></iframe>
+  years.forEach(year => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#";
+    a.textContent = year;
+    a.addEventListener("click", ev => { ev.preventDefault(); showYear(year); });
+    li.appendChild(a);
+    yearList.appendChild(li);
+  });
 
-<h2>Prøvestatistikk</h2>
-
-<!-- ÉN iframe for statistikk -->
-<iframe
-  src="kysthjelpernef.html"
-  style="width:100%; height:500px; border:none;">
-</iframe>
-
+  showYear(years[0]);
+</script>
 </body>
 </html>
+
